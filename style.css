@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>🎮 Meu Arcade - Jogos</title>
+                <link rel="stylesheet" href="style.css">
+                </head>
+                <body>
+                    <header>
+                            <h1>🎮 Meu Arcade</h1>
+                                    <p>Escolha seu jogo e divirta-se!</p>
+                                        </header>
+
+                                            <main>
+                                                    <div class="jogos-grid">
+                                                                <!-- Aqui vou adicionar os jogos que você me enviar -->
+                                                                            <div class="jogo-card" style="opacity: 0.5;">
+                                                                                            <div class="jogo-icon">🎯</div>
+                                                                                                            <h2>Em Breve</h2>
+                                                                                                                            <p>Novos jogos chegando...</p>
+                                                                                                                                            <span class="tag">Em breve</span>
+                                                                                                                                                        </div>
+
+                                                                                                                                                                    <div class="jogo-card" style="opacity: 0.5;">
+                                                                                                                                                                                    <div class="jogo-icon">🎮</div>
+                                                                                                                                                                                                    <h2>Em Breve</h2>
+                                                                                                                                                                                                                    <p>Novos jogos chegando...</p>
+                                                                                                                                                                                                                                    <span class="tag">Em breve</span>
+                                                                                                                                                                                                                                                </div>
+
+                                                                                                                                                                                                                                                            <div class="jogo-card" style="opacity: 0.5;">
+                                                                                                                                                                                                                                                                            <div class="jogo-icon">🎲</div>
+                                                                                                                                                                                                                                                                                            <h2>Em Breve</h2>
+                                                                                                                                                                                                                                                                                                            <p>Novos jogos chegando...</p>
+                                                                                                                                                                                                                                                                                                                            <span class="tag">Em breve</span>
+                                                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                                    </main>
+
+                                                                                                                                                                                                                                                                                                                                                        <footer>
+                                                                                                                                                                                                                                                                                                                                                                <p>✨ Feito com 💜 no GitHub Pages</p>
+                                                                                                                                                                                                                                                                                                                                                                        <p>Envie seus jogos para adicionarmos!</p>
+                                                                                                                                                                                                                                                                                                                                                                            </footer>
+
+                                                                                                                                                                                                                                                                                                                                                                                <script src="script.js"></script>
+                                                                                                                                                                                                                                                                                                                                                                                </body>
+                                                                                                                                                                                                                                                                                                                                                                                </html>
