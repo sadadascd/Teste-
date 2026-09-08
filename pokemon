@@ -1,0 +1,327 @@
+jogos/adivinhe-pokemon/index.html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 Adivinhe o Pokémon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a0b2e, #4a1a6b);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(26, 11, 46, 0.95);
+            border: 3px solid #7c4dff;
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 550px;
+            width: 100%;
+            color: white;
+            box-shadow: 0 0 40px rgba(124, 77, 255, 0.3);
+            text-align: center;
+        }
+        h1 {
+            color: #b388ff;
+            font-size: 1.8em;
+        }
+        .subtitle {
+            color: #ce93d8;
+            margin-bottom: 20px;
+        }
+        .sprite-box {
+            font-size: 6em;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            margin: 15px 0;
+            min-height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            filter: brightness(0) contrast(0.7);
+            transition: all 0.5s;
+            border: 2px solid rgba(124, 77, 255, 0.2);
+        }
+        .sprite-box.revealed {
+            filter: brightness(1) contrast(1);
+        }
+        .info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 0.8em;
+            color: #ce93d8;
+            margin: 10px 0;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #7c4dff;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 1em;
+            text-align: center;
+            margin: 10px 0;
+        }
+        input:focus {
+            outline: none;
+            border-color: #b388ff;
+            box-shadow: 0 0 20px rgba(124, 77, 255, 0.2);
+        }
+        .attempts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            margin: 10px 0;
+            min-height: 30px;
+        }
+        .badge {
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            background: rgba(124, 77, 255, 0.2);
+            border: 1px solid #7c4dff;
+        }
+        .badge.correct {
+            background: rgba(0, 255, 100, 0.2);
+            border-color: #00ff64;
+            color: #00ff64;
+        }
+        .badge.wrong {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: #ff4444;
+            color: #ff4444;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #7c4dff, #b388ff);
+            color: white;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        button.danger {
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+        }
+        .message {
+            margin: 10px 0;
+            font-size: 1em;
+            color: #ce93d8;
+            min-height: 30px;
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            font-size: 0.7em;
+            color: #b388ff;
+            text-decoration: none;
+            border: 1px solid #7c4dff;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .back-button:hover {
+            background: rgba(124, 77, 255, 0.2);
+        }
+        @media (max-width: 500px) {
+            .container {
+                padding: 15px;
+            }
+            .sprite-box {
+                font-size: 4em;
+                min-height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔮 Adivinhe o Pokémon</h1>
+        <p class="subtitle">Descubra o Pokémon pela silhueta (Estilo Game Boy)</p>
+
+        <div class="sprite-box" id="spriteBox">?</div>
+
+        <div class="info">
+            <span>Nº <span id="pokemonId">???</span></span>
+            <span>Tipo: <span id="pokemonType">???</span></span>
+            <span>Tentativas: <span id="attemptCount">0</span>/6</span>
+        </div>
+
+        <input type="text" id="guessInput" placeholder="Digite o nome do Pokémon..." maxlength="20">
+
+        <div class="attempts" id="attemptsList"></div>
+
+        <div class="message" id="message">💡 Digite o nome do Pokémon...</div>
+
+        <div class="controls">
+            <button onclick="verificarPalpite()">🔍 Adivinhar</button>
+            <button onclick="novoPokemon()">🔄 Novo</button>
+            <button onclick="desistir()" class="danger">😅 Desistir</button>
+        </div>
+
+        <div style="margin-top:10px;">
+            <span>🏆 Pontuação: <span id="scoreDisplay">0</span></span>
+            <span style="margin-left:20px;">🎯 Acertos: <span id="correctDisplay">0</span></span>
+        </div>
+
+        <a href="../../index.html" class="back-button">⬅ Voltar ao Menu</a>
+    </div>
+
+    <script>
+        const pokemons = [
+            { id: 1, name: 'Bulbasaur', type: 'Grama/Veneno', sprite: '🌱' },
+            { id: 4, name: 'Charmander', type: 'Fogo', sprite: '🔥' },
+            { id: 7, name: 'Squirtle', type: 'Água', sprite: '💧' },
+            { id: 25, name: 'Pikachu', type: 'Elétrico', sprite: '⚡' },
+            { id: 37, name: 'Vulpix', type: 'Fogo', sprite: '🦊' },
+            { id: 39, name: 'Jigglypuff', type: 'Normal/Fada', sprite: '🎤' },
+            { id: 52, name: 'Meowth', type: 'Normal', sprite: '🐱' },
+            { id: 54, name: 'Psyduck', type: 'Água', sprite: '🦆' },
+            { id: 58, name: 'Growlithe', type: 'Fogo', sprite: '🐕' },
+            { id: 63, name: 'Abra', type: 'Psíquico', sprite: '🔮' },
+            { id: 66, name: 'Machop', type: 'Lutador', sprite: '💪' },
+            { id: 72, name: 'Tentacool', type: 'Água/Venenoso', sprite: '🐙' },
+            { id: 74, name: 'Geodude', type: 'Pedra/Terra', sprite: '🪨' },
+            { id: 81, name: 'Magnemite', type: 'Elétrico/Aço', sprite: '🧲' },
+            { id: 88, name: 'Grimer', type: 'Venenoso', sprite: '🧪' },
+            { id: 92, name: 'Gastly', type: 'Fantasma/Venenoso', sprite: '👻' },
+            { id: 96, name: 'Drowzee', type: 'Psíquico', sprite: '😴' },
+            { id: 98, name: 'Krabby', type: 'Água', sprite: '🦀' },
+            { id: 104, name: 'Cubone', type: 'Terra', sprite: '🦴' },
+            { id: 109, name: 'Koffing', type: 'Venenoso', sprite: '💨' },
+            { id: 116, name: 'Horsea', type: 'Água', sprite: '🐴' },
+            { id: 133, name: 'Eevee', type: 'Normal', sprite: '🦊' },
+            { id: 143, name: 'Snorlax', type: 'Normal', sprite: '😴' }
+        ];
+
+        let state = {
+            current: null,
+            attempts: 0,
+            maxAttempts: 6,
+            guessed: false,
+            score: 0,
+            correct: 0,
+            used: [],
+            attemptsList: []
+        };
+
+        function novoPokemon() {
+            const available = pokemons.filter(p => !state.used.includes(p.id));
+            if (available.length === 0) {
+                state.used = [];
+                return novoPokemon();
+            }
+            state.current = available[Math.floor(Math.random() * available.length)];
+            state.attempts = 0;
+            state.guessed = false;
+            state.attemptsList = [];
+
+            document.getElementById('spriteBox').textContent = '?';
+            document.getElementById('spriteBox').className = 'sprite-box';
+            document.getElementById('pokemonId').textContent = '???';
+            document.getElementById('pokemonType').textContent = '???';
+            document.getElementById('attemptCount').textContent = '0';
+            document.getElementById('message').textContent = '💡 Qual Pokémon é este?';
+            document.getElementById('message').style.color = '#ce93d8';
+            document.getElementById('guessInput').value = '';
+            document.getElementById('guessInput').disabled = false;
+            document.getElementById('attemptsList').innerHTML = '';
+            document.getElementById('guessInput').focus();
+        }
+
+        function verificarPalpite() {
+            if (!state.current || state.guessed) return;
+            const input = document.getElementById('guessInput');
+            const guess = input.value.trim();
+            if (!guess) {
+                document.getElementById('message').textContent = '⚠️ Digite um nome!';
+                return;
+            }
+
+            state.attempts++;
+            document.getElementById('attemptCount').textContent = state.attempts;
+
+            const isCorrect = guess.toLowerCase() === state.current.name.toLowerCase();
+            const badge = document.createElement('span');
+            badge.className = 'badge ' + (isCorrect ? 'correct' : 'wrong');
+            badge.textContent = isCorrect ? `✅ ${guess}` : `❌ ${guess}`;
+            document.getElementById('attemptsList').appendChild(badge);
+
+            if (isCorrect) {
+                state.guessed = true;
+                state.score += 10;
+                state.correct++;
+                state.used.push(state.current.id);
+                document.getElementById('spriteBox').textContent = state.current.sprite;
+                document.getElementById('spriteBox').className = 'sprite-box revealed';
+                document.getElementById('pokemonId').textContent = state.current.id;
+                document.getElementById('pokemonType').textContent = state.current.type;
+                document.getElementById('message').innerHTML = `🎉 <strong>ACERTOU!</strong> É ${state.current.name}! +10 pontos!`;
+                document.getElementById('message').style.color = '#00ff64';
+                document.getElementById('guessInput').disabled = true;
+                atualizarScore();
+                setTimeout(novoPokemon, 1500);
+            } else {
+                document.getElementById('message').textContent = `❌ ${guess} não é. Tente novamente!`;
+                document.getElementById('message').style.color = '#ff6666';
+                if (state.attempts >= state.maxAttempts) {
+                    desistir();
+                }
+            }
+            input.value = '';
+            input.focus();
+        }
+
+        function desistir() {
+            if (!state.current || state.guessed) return;
+            state.guessed = true;
+            state.used.push(state.current.id);
+            document.getElementById('spriteBox').textContent = state.current.sprite;
+            document.getElementById('spriteBox').className = 'sprite-box revealed';
+            document.getElementById('pokemonId').textContent = state.current.id;
+            document.getElementById('pokemonType').textContent = state.current.type;
+            document.getElementById('message').innerHTML = `😅 Era <strong>${state.current.name}</strong>! Tente na próxima!`;
+            document.getElementById('message').style.color = '#ffd700';
+            document.getElementById('guessInput').disabled = true;
+            setTimeout(novoPokemon, 2000);
+        }
+
+        function atualizarScore() {
+            document.getElementById('scoreDisplay').textContent = state.score;
+            document.getElementById('correctDisplay').textContent = state.correct;
+        }
+
+        document.getElementById('guessInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') verificarPalpite();
+        });
+
+        novoPokemon();
+    </script>
+</body>
+</html>
