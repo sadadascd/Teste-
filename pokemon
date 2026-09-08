@@ -1,4 +1,3 @@
-jogos/adivinhe-pokemon/index.html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -59,10 +58,11 @@ jogos/adivinhe-pokemon/index.html
         .info {
             display: flex;
             justify-content: center;
-            gap: 30px;
-            font-size: 0.8em;
+            gap: 20px;
+            font-size: 0.7em;
             color: #ce93d8;
             margin: 10px 0;
+            flex-wrap: wrap;
         }
         input {
             width: 100%;
@@ -91,7 +91,7 @@ jogos/adivinhe-pokemon/index.html
         .badge {
             padding: 5px 12px;
             border-radius: 5px;
-            font-size: 0.8em;
+            font-size: 0.7em;
             background: rgba(124, 77, 255, 0.2);
             border: 1px solid #7c4dff;
         }
@@ -116,7 +116,7 @@ jogos/adivinhe-pokemon/index.html
             padding: 12px 25px;
             border: none;
             border-radius: 10px;
-            font-size: 0.9em;
+            font-size: 0.8em;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s;
@@ -125,15 +125,26 @@ jogos/adivinhe-pokemon/index.html
         }
         button:hover {
             transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(124, 77, 255, 0.4);
         }
         button.danger {
             background: linear-gradient(135deg, #ff4444, #cc0000);
         }
         .message {
             margin: 10px 0;
-            font-size: 1em;
+            font-size: 0.9em;
             color: #ce93d8;
             min-height: 30px;
+        }
+        .score-area {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            font-size: 0.8em;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
         }
         .back-button {
             display: inline-block;
@@ -157,13 +168,20 @@ jogos/adivinhe-pokemon/index.html
                 font-size: 4em;
                 min-height: 120px;
             }
+            h1 {
+                font-size: 1.3em;
+            }
+            .controls button {
+                padding: 10px 15px;
+                font-size: 0.7em;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>🔮 Adivinhe o Pokémon</h1>
-        <p class="subtitle">Descubra o Pokémon pela silhueta (Estilo Game Boy)</p>
+        <p class="subtitle">Descubra o Pokémon pela silhueta</p>
 
         <div class="sprite-box" id="spriteBox">?</div>
 
@@ -185,9 +203,9 @@ jogos/adivinhe-pokemon/index.html
             <button onclick="desistir()" class="danger">😅 Desistir</button>
         </div>
 
-        <div style="margin-top:10px;">
-            <span>🏆 Pontuação: <span id="scoreDisplay">0</span></span>
-            <span style="margin-left:20px;">🎯 Acertos: <span id="correctDisplay">0</span></span>
+        <div class="score-area">
+            <span>🏆 Pontos: <span id="scoreDisplay">0</span></span>
+            <span>🎯 Acertos: <span id="correctDisplay">0</span></span>
         </div>
 
         <a href="../../index.html" class="back-button">⬅ Voltar ao Menu</a>
