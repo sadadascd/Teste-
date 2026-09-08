@@ -593,55 +593,44 @@ body {
     .nav-links {
         display: none;
     }
-
     .mobile-menu {
         display: block;
     }
-
     .nav-search input {
         width: 140px;
     }
-
     .nav-search input:focus {
         width: 180px;
     }
-
     .hero h1 {
         font-size: 2.2em;
     }
-
     .hero-stats {
         gap: 20px;
         flex-wrap: wrap;
     }
-
     .games-grid {
         grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     }
-
     .section-header {
         flex-direction: column;
         align-items: flex-start;
     }
-
     .filters {
         width: 100%;
         overflow-x: auto;
         flex-wrap: nowrap;
         padding-bottom: 10px;
     }
-
     .filter-btn {
         white-space: nowrap;
         padding: 6px 16px;
         font-size: 0.75em;
     }
-
     .footer-content {
         grid-template-columns: 1fr 1fr;
         gap: 25px;
     }
-
     .categories-grid {
         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     }
@@ -651,44 +640,34 @@ body {
     .hero h1 {
         font-size: 1.8em;
     }
-
     .hero p {
         font-size: 1em;
     }
-
     .games-grid {
         grid-template-columns: 1fr 1fr;
         gap: 15px;
     }
-
     .game-thumbnail {
         height: 120px;
     }
-
     .game-icon {
         font-size: 2.8em;
     }
-
     .game-info {
         padding: 12px 15px 10px;
     }
-
     .game-info h3 {
         font-size: 0.9em;
     }
-
     .game-info p {
         font-size: 0.75em;
     }
-
     .footer-content {
         grid-template-columns: 1fr;
     }
-
     .nav-search input {
         width: 100px;
     }
-
     .nav-search input:focus {
         width: 130px;
     }
@@ -711,15 +690,6 @@ body {
 }
 .game-card:nth-child(4) {
     animation-delay: 0.2s;
-}
-.game-card:nth-child(5) {
-    animation-delay: 0.25s;
-}
-.game-card:nth-child(6) {
-    animation-delay: 0.3s;
-}
-.game-card:nth-child(7) {
-    animation-delay: 0.35s;
 }
 
 @keyframes fadeInUp {
