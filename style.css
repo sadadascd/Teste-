@@ -1,5 +1,5 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; background: #0a0a14; }
+body { overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; background: #000; }
 canvas { display: block; }
 
 #hud {
@@ -30,15 +30,12 @@ canvas { display: block; }
 .unit-btn.disabled { opacity: 0.4; cursor: not-allowed; }
 .unit-btn small { color: #aaa; }
 
-#wave-btn-container {
-  position: fixed; top: 70px; right: 20px; z-index: 10;
-}
+#wave-btn-container { position: fixed; top: 70px; right: 20px; z-index: 10; }
 #start-wave {
   padding: 14px 30px; font-size: 17px; font-weight: bold;
   border: none; border-radius: 12px; cursor: pointer;
   background: linear-gradient(135deg, #ff6b6b, #ee5a24); color: #fff;
-  box-shadow: 0 4px 18px rgba(238,90,36,0.5);
-  transition: all 0.15s;
+  box-shadow: 0 4px 18px rgba(238,90,36,0.5); transition: all 0.15s;
 }
 #start-wave:hover { transform: scale(1.05); }
 #start-wave:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
@@ -51,7 +48,7 @@ canvas { display: block; }
 }
 #selected-info.hidden { display: none; }
 #selected-name { font-size: 16px; font-weight: bold; margin-bottom: 6px; }
-#selected-stats { font-size: 13px; color: #aaa; margin-bottom: 10px; line-height: 1.5; }
+#selected-stats { font-size: 13px; color: #aaa; margin-bottom: 10px; line-height: 1.5; white-space: pre-line; }
 #selected-info button {
   display: block; width: 100%; margin-top: 6px; padding: 8px;
   border: none; border-radius: 8px; cursor: pointer; font-size: 13px;
