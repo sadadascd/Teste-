@@ -1,208 +1,70 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎮 Meu Arcade - Jogos Online</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime TD 3D - Vanguards Edition</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- ========== NAVBAR ========== -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-icon">🎮</span>
-                <span class="logo-text">Meu Arcade</span>
-            </div>
-            <div class="nav-links">
-                <a href="#jogos" class="active">Jogos</a>
-                <a href="#categorias">Categorias</a>
-                <a href="#sobre">Sobre</a>
-            </div>
-            <div class="nav-search">
-                <input type="text" placeholder="🔍 Buscar jogo..." id="searchInput">
-            </div>
-            <button class="mobile-menu" onclick="toggleMenu()">☰</button>
-        </div>
-    </nav>
+  <div id="hud">
+    <div class="stat"><span>💰</span> <b id="gold">800</b></div>
+    <div class="stat"><span>❤️</span> <b id="lives">15</b></div>
+    <div class="stat"><span>🌊</span> Onda <b id="wave">0</b></div>
+    <div class="stat" id="wave-status"></div>
+  </div>
 
-    <!-- ========== HEADER HERO ========== -->
-    <header class="hero">
-        <div class="hero-content">
-            <h1>🎮 <span class="gradient-text">Meu Arcade</span></h1>
-            <p>Os melhores jogos de futebol e Pokémon para você se divertir!</p>
-            <div class="hero-stats">
-                <span>🎯 <span id="totalJogos">4</span> jogos</span>
-                <span>👾 <span id="totalJogadores">1.2k</span> jogadores</span>
-                <span>⭐ <span id="totalAvaliacoes">4.8</span> ★</span>
-            </div>
-        </div>
-        <div class="hero-decoration">
-            <div class="orb orb1"></div>
-            <div class="orb orb2"></div>
-            <div class="orb orb3"></div>
-        </div>
-    </header>
+  <div id="shop">
+    <button class="unit-btn" data-type="warrior" title="DPS corpo a corpo barato">
+      <b>⚔️ Guerreiro</b><br><small>100 💰</small>
+    </button>
+    <button class="unit-btn" data-type="mage" title="Dano mágico em área">
+      <b>🔥 Mago</b><br><small>250 💰</small>
+    </button>
+    <button class="unit-btn" data-type="sniper" title="Alcance longo, dano alto">
+      <b>🏹 Atirador</b><br><small>400 💰</small>
+    </button>
+    <button class="unit-btn" data-type="farmer" title="Gera ouro passivamente">
+      <b>💰 Fazendeiro</b><br><small>200 💰</small>
+    </button>
+    <button class="unit-btn" data-type="support" title="Buffa unidades próximas">
+      <b>✨ Suporte</b><br><small>350 💰</small>
+    </button>
+    <button class="unit-btn" data-type="frost" title="Congela inimigos">
+      <b>❄️ Gélido</b><br><small>300 💰</small>
+    </button>
+    <button class="unit-btn" data-type="berserker" title="DPS alto, alcance curto">
+      <b>💢 Berserker</b><br><small>500 💰</small>
+    </button>
+    <button class="unit-btn" data-type="dragon" title="Dano massivo em área, muito caro">
+      <b>🐉 Dragão</b><br><small>800 💰</small>
+    </button>
+  </div>
 
-    <!-- ========== CATEGORIAS ========== -->
-    <section class="categories" id="categorias">
-        <div class="container">
-            <h2>📂 Categorias</h2>
-            <div class="categories-grid">
-                <div class="category-card" data-category="futebol">
-                    <span>⚽</span>
-                    <h3>Futebol</h3>
-                    <p>Simulador, Pênaltis</p>
-                </div>
-                <div class="category-card" data-category="pokemon">
-                    <span>🔮</span>
-                    <h3>Pokémon</h3>
-                    <p>Adivinhe o Pokémon</p>
-                </div>
-                <div class="category-card" data-category="acao">
-                    <span>🎯</span>
-                    <h3>Ação</h3>
-                    <p>Tiro ao Alvo</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div id="wave-btn-container">
+    <button id="start-wave">▶ Iniciar Onda</button>
+  </div>
 
-    <!-- ========== LISTA DE JOGOS ========== -->
-    <main class="games-section" id="jogos">
-        <div class="container">
-            <div class="section-header">
-                <h2>🎮 Todos os Jogos</h2>
-                <div class="filters">
-                    <button class="filter-btn active" data-filter="all">Todos</button>
-                    <button class="filter-btn" data-filter="futebol">Futebol</button>
-                    <button class="filter-btn" data-filter="pokemon">Pokémon</button>
-                    <button class="filter-btn" data-filter="acao">Ação</button>
-                </div>
-            </div>
+  <div id="selected-info" class="hidden">
+    <div id="selected-name"></div>
+    <div id="selected-stats"></div>
+    <button id="upgrade-btn">⬆ Evoluir (--💰)</button>
+    <button id="sell-btn">💰 Vender (+--💰)</button>
+  </div>
 
-            <div class="games-grid" id="gamesGrid">
-                <!-- ===== JOGO 1: ADIVINHE O POKÉMON ===== -->
-                <div class="game-card" data-category="pokemon">
-                    <div class="game-thumbnail">
-                        <div class="game-icon">🔮</div>
-                        <div class="game-overlay">
-                            <span class="play-btn">▶ Jogar</span>
-                        </div>
-                    </div>
-                    <div class="game-info">
-                        <h3>Adivinhe o Pokémon</h3>
-                        <p>Descubra o Pokémon pela silhueta estilo Game Boy</p>
-                        <div class="game-meta">
-                            <span class="tag">Pokémon</span>
-                            <span class="rating">⭐ 4.9</span>
-                            <span class="players">👾 3.1k</span>
-                        </div>
-                    </div>
-                    <a href="jogos/adivinhe-pokemon/" class="game-link">Jogar</a>
-                </div>
+  <div id="game-over" class="hidden">
+    <h1>Base Destruída</h1>
+    <p>Sobreviveu até a onda <b id="final-wave">0</b></p>
+    <button onclick="location.reload()">Tentar Novamente</button>
+  </div>
 
-                <!-- ===== JOGO 2: SIMULADOR DE FUTEBOL ===== -->
-                <div class="game-card" data-category="futebol">
-                    <div class="game-thumbnail">
-                        <div class="game-icon">⚽</div>
-                        <div class="game-overlay">
-                            <span class="play-btn">▶ Jogar</span>
-                        </div>
-                    </div>
-                    <div class="game-info">
-                        <h3>Simulador de Carreira</h3>
-                        <p>Vire uma lenda do futebol com times reais</p>
-                        <div class="game-meta">
-                            <span class="tag">Futebol</span>
-                            <span class="rating">⭐ 4.6</span>
-                            <span class="players">👾 2.7k</span>
-                        </div>
-                    </div>
-                    <a href="jogos/simulador-futebol/" class="game-link">Jogar</a>
-                </div>
-
-                <!-- ===== JOGO 3: TIRO AO ALVO ===== -->
-                <div class="game-card" data-category="acao">
-                    <div class="game-thumbnail">
-                        <div class="game-icon">🎯</div>
-                        <div class="game-overlay">
-                            <span class="play-btn">▶ Jogar</span>
-                        </div>
-                    </div>
-                    <div class="game-info">
-                        <h3>Tiro ao Alvo</h3>
-                        <p>Treine sua precisão com seleções da Copa 2026</p>
-                        <div class="game-meta">
-                            <span class="tag">Ação</span>
-                            <span class="rating">⭐ 4.5</span>
-                            <span class="players">👾 1.9k</span>
-                        </div>
-                    </div>
-                    <a href="jogos/tiro-ao-alvo/" class="game-link">Jogar</a>
-                </div>
-
-                <!-- ===== JOGO 4: PÊNALTIS COPA 2026 ===== -->
-                <div class="game-card" data-category="futebol">
-                    <div class="game-thumbnail">
-                        <div class="game-icon">🏆</div>
-                        <div class="game-overlay">
-                            <span class="play-btn">▶ Jogar</span>
-                        </div>
-                    </div>
-                    <div class="game-info">
-                        <h3>Pênaltis Copa 2026</h3>
-                        <p>Dispute a Copa com 32 seleções</p>
-                        <div class="game-meta">
-                            <span class="tag">Futebol</span>
-                            <span class="rating">⭐ 4.8</span>
-                            <span class="players">👾 2.4k</span>
-                        </div>
-                    </div>
-                    <a href="jogos/penaltis-copa/" class="game-link">Jogar</a>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- ========== SOBRE / FOOTER ========== -->
-    <footer class="footer" id="sobre">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>🎮 Meu Arcade</h3>
-                    <p>O melhor portal de jogos de futebol e Pokémon para você se divertir!</p>
-                    <div class="social-icons">
-                        <a href="#">🐦</a>
-                        <a href="#">📺</a>
-                        <a href="#">📱</a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h4>Jogos</h4>
-                    <a href="#jogos">Todos os jogos</a>
-                    <a href="#categorias">Categorias</a>
-                    <a href="#">Novos lançamentos</a>
-                </div>
-                <div class="footer-column">
-                    <h4>Informações</h4>
-                    <a href="#">Sobre nós</a>
-                    <a href="#">Contato</a>
-                    <a href="#">Política de privacidade</a>
-                </div>
-                <div class="footer-column">
-                    <h4>Status</h4>
-                    <span>🟢 Online</span>
-                    <span>🎯 <span id="jogadoresOnline">142</span> jogando</span>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2026 Meu Arcade - Feito com 💜 no GitHub Pages</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
